@@ -9,77 +9,11 @@
 <meta property="og:description" content="Picture books, comics and caricature by Gerrit Rijken, illustrator in Bergen, Norway.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gerritrijken.github.io/Portfolio/">
+<meta property="og:image" content="https://gerritrijken.github.io/Portfolio/images/viking/01.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&display=swap">
-<style>
-/* Gallery layout: quiet frame, art first. Light and dark follow the visitor's system setting. */
-:root {
-  --bg: #f3f4f1; --fg: #1b1e24; --muted: #6a6f78; --line: #dcded9; --accent: #d94e24; --chip: #e6e8e3;
-  --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #15171b; --fg: #ecedea; --muted: #9a9fa8; --line: #2c2f35; --accent: #f0784f; --chip: #23262c; color-scheme: dark; }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.gutter { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 1180px; margin: 0 auto; }
-
-header .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-block: 28px 18px; }
-.name { font-weight: 800; font-size: 22px; letter-spacing: -.01em; text-decoration: none; }
-.name span { color: var(--accent); }
-header nav { display: flex; gap: 22px; font-size: 15px; }
-header nav a { text-decoration: none; color: var(--muted); }
-header nav a:hover { color: var(--fg); }
-
-.intro .wrap { padding-block: 28px 36px; display: grid; gap: 18px; }
-.intro h1 { font-size: clamp(32px, 5.4vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -.025em; margin: 0; max-width: 17ch; text-wrap: balance; }
-.intro h1 em { font-style: normal; color: var(--accent); }
-.intro p { margin: 0; color: var(--muted); font-size: 17px; max-width: 52ch; line-height: 1.5; }
-
-.filters { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 20px; }
-.filters button { font: 500 14px var(--font); color: var(--fg); background: var(--chip); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.grid { columns: 2 340px; column-gap: 28px; }
-.piece { break-inside: avoid; margin: 0 0 34px; }
-.piece[hidden] { display: none; }
-.piece .frame { display: block; overflow: hidden; padding: 0; border: 0; background: none; width: 100%; cursor: zoom-in; }
-.piece img { width: 100%; transition: transform .35s ease; }
-.piece:hover img { transform: scale(1.015); }
-.piece figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-size: 14px; }
-.piece figcaption b { font-weight: 600; }
-.piece figcaption span { color: var(--muted); white-space: nowrap; }
-
-.split { border-top: 1px solid var(--line); }
-.split .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding-block: 48px; }
-.split h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
-.about p { margin: 0 0 14px; font-size: 18px; line-height: 1.55; max-width: 60ch; }
-.about dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; margin: 18px 0 0; }
-.about dt { color: var(--muted); }
-.about dd { margin: 0; }
-.contact .wrap { padding-block: 48px 64px; }
-.mail { font-size: clamp(24px, 4vw, 44px); font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration: none; }
-.mail:hover { color: var(--accent); }
-.contact .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; color: var(--muted); font-size: 15px; }
-.copy { font: 600 14px var(--font); border: 1px solid var(--fg); background: transparent; color: var(--fg); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
-
-.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8,10,14,.93); display: grid; place-items: center; padding: 20px; }
-.lightbox[hidden] { display: none; }
-.lightbox figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
-.lightbox img { max-height: 84vh; width: auto; }
-.lightbox figcaption { color: #e9e9e6; font: 500 15px/1.4 var(--font); text-align: center; }
-.lightbox button { position: absolute; top: 16px; right: 16px; font: 600 14px var(--font); background: #fff; color: #111; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
-
-@media (max-width: 720px) { .split .wrap { grid-template-columns: 1fr; gap: 14px; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -99,30 +33,46 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
       <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="picture-book" aria-pressed="false">Picture books</button>
       <button type="button" data-f="comics" aria-pressed="false">Comics</button>
+      <button type="button" data-f="editorial" aria-pressed="false">Editorial</button>
       <button type="button" data-f="characters" aria-pressed="false">Characters &amp; caricature</button>
     </div>
 
-    <!-- To add a piece: copy one <figure>, change the image, title, category label and data-cat
-         (picture-book, comics or characters). Put the image in the images folder. -->
+    <!-- Each tile links to a page in the projects folder. To add a project: copy a page in projects/,
+         put its images in images/<name>/, and copy one <a class="piece"> below. data-cat is
+         picture-book, comics, editorial or characters. -->
     <div class="grid">
-      <figure class="piece" data-cat="picture-book">
-        <button type="button" class="frame" aria-label="View The Cosmic Adventures of Spaceboy full size">
-          <img src="images/spaceboy.webp" width="2000" height="1414" alt="A red-haired kid and a little robot fly a red-and-white checked rocket past a ringed planet">
-        </button>
-        <figcaption><b>The Cosmic Adventures of Spaceboy</b><span>Picture book · 2026</span></figcaption>
-      </figure>
-      <figure class="piece" data-cat="comics">
-        <button type="button" class="frame" aria-label="View All Roads Lead to Nowhere full size">
-          <img src="images/roads.webp" width="2000" height="1414" loading="lazy" alt="A cackling old man and his dog flee in a yellow taxi from a furious Viking in a tank">
-        </button>
-        <figcaption><b>All Roads Lead to Nowhere</b><span>Comics · 2026</span></figcaption>
-      </figure>
-      <figure class="piece" data-cat="characters">
-        <button type="button" class="frame" aria-label="View Lizard Cop full size">
-          <img src="images/lizardcop.webp" width="1500" height="2000" loading="lazy" alt="A lizard police officer driving a monster-truck police car">
-        </button>
-        <figcaption><b>Lizard Cop</b><span>Characters · 2026</span></figcaption>
-      </figure>
+      <a class="piece" href="projects/viking.html" data-cat="picture-book">
+        <span class="frame"><img src="images/viking/01.jpg" width="2000" height="1720" alt="A little Viking waves from a dragon-prowed longship sailing over clouds past the moon"></span>
+        <span class="cap"><b>Little Viking, Big Sky</b><span>Picture book</span></span>
+      </a>
+      <a class="piece" href="projects/spaceboy.html" data-cat="picture-book">
+        <span class="frame"><img src="images/spaceboy/01.webp" width="1400" height="990" alt="A red-haired kid and a little robot fly a checked rocket past a ringed planet"></span>
+        <span class="cap"><b>The Cosmic Adventures of Spaceboy</b><span>Picture book</span></span>
+      </a>
+      <a class="piece" href="projects/toucan.html" data-cat="picture-book">
+        <span class="frame"><img src="images/toucan/01.webp" width="1400" height="1960" loading="lazy" alt="A toucan perched on a mossy branch in a misty jungle"></span>
+        <span class="cap"><b>One Can't What Two Can</b><span>Puppet book</span></span>
+      </a>
+      <a class="piece" href="projects/digginit.html" data-cat="picture-book">
+        <span class="frame"><img src="images/digginit/04.webp" width="1400" height="990" loading="lazy" alt="A cartoon excavator truck with a pink arm and chunky wheels"></span>
+        <span class="cap"><b>Diggin' It</b><span>Picture book</span></span>
+      </a>
+      <a class="piece" href="projects/roads.html" data-cat="comics">
+        <span class="frame"><img src="images/roads/01.webp" width="1400" height="989" loading="lazy" alt="An old man and his dog flee in a yellow taxi from a Viking in a tank"></span>
+        <span class="cap"><b>All Roads Lead to Nowhere</b><span>Comics</span></span>
+      </a>
+      <a class="piece" href="projects/lizardcop.html" data-cat="characters">
+        <span class="frame"><img src="images/lizardcop/01.webp" width="1500" height="2000" loading="lazy" alt="A lizard police officer driving a monster-truck police car"></span>
+        <span class="cap"><b>Lizard Cop</b><span>Characters</span></span>
+      </a>
+      <a class="piece" href="projects/screentime.html" data-cat="editorial">
+        <span class="frame"><img src="images/screentime/01.webp" width="1400" height="1120" loading="lazy" alt="Four panels of a family on the same couch, slowly taken over by screens"></span>
+        <span class="cap"><b>Screen Time</b><span>Editorial</span></span>
+      </a>
+      <a class="piece" href="projects/inky.html" data-cat="comics">
+        <span class="frame"><img src="images/inky/02.webp" width="1400" height="1400" loading="lazy" alt="Ink drawing of a wizard turning a Viking into a chicken"></span>
+        <span class="cap"><b>Inky Business</b><span>Comics · Ink</span></span>
+      </a>
     </div>
   </div></section>
 
@@ -153,40 +103,7 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 
 <footer class="gutter"><div class="wrap">© Gerrit Rijken</div></footer>
 
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Illustration">
-  <button type="button" id="lb-close">Close</button>
-  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
-</div>
 
-<script>
-// Filters
-const filterButtons = document.querySelectorAll(".filters button");
-filterButtons.forEach(b => b.addEventListener("click", () => {
-  filterButtons.forEach(x => x.setAttribute("aria-pressed", x === b));
-  document.querySelectorAll(".piece").forEach(p => p.hidden = !(b.dataset.f === "all" || p.dataset.cat === b.dataset.f));
-}));
-
-// Lightbox
-const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
-let opener = null;
-document.querySelectorAll(".piece .frame").forEach(btn => btn.addEventListener("click", () => {
-  const img = btn.querySelector("img"), fig = btn.closest(".piece");
-  opener = btn; lbImg.src = img.src; lbImg.alt = img.alt;
-  lbCap.textContent = fig.querySelector("figcaption b").textContent;
-  lb.hidden = false; document.getElementById("lb-close").focus();
-}));
-const closeLb = () => { lb.hidden = true; if (opener) opener.focus(); };
-document.getElementById("lb-close").addEventListener("click", closeLb);
-lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
-
-// Copy email
-document.querySelector(".copy").addEventListener("click", e => {
-  const b = e.currentTarget;
-  navigator.clipboard.writeText("gerritrijken@gmail.com")
-    .then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy email", 1600); })
-    .catch(() => {});
-});
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
