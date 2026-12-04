@@ -74,11 +74,11 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 .shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .shot img { margin: 0 auto; max-height: 88vh; width: auto; }
 .shot figcaption { padding-top: 10px; font-size: 15px; color: var(--muted); text-align: center; }
-.row { display: grid; gap: 20px; align-items: start; }
-.row-2 { grid-template-columns: repeat(2, 1fr); }
-.row-3 { grid-template-columns: repeat(3, 1fr); }
+/* Images in a row share one height: each takes width in proportion to its aspect ratio (--r). */
+.project-body .row { display: flex; gap: 20px; align-items: flex-start; }
+.row .shot { flex: var(--r, 1) 1 0; min-width: 0; }
 .row .shot img { width: 100%; max-height: none; }
-@media (max-width: 720px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .project-body .row { flex-direction: column; } .row .shot { flex: none; width: 100%; } }
 .pager { border-top: 1px solid var(--line); }
 .pager .wrap { display: flex; justify-content: space-between; gap: 20px; padding-block: 28px 40px; font-size: 15px; }
 .pager a { text-decoration: none; color: var(--muted); max-width: 45%; }
