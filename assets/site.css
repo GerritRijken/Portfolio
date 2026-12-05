@@ -102,3 +102,7 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 
 @media (max-width: 720px) { .split .wrap { grid-template-columns: 1fr; gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Short intro lines under section headings, and the credit line in the project head */
+.project-body > p { margin: -10px 0 0; font-size: 17px; line-height: 1.55; max-width: 60ch; color: var(--muted); }
+.project-head p.credit { font-size: 14px; color: var(--muted); }
