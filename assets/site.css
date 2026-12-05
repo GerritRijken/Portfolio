@@ -34,7 +34,8 @@ header nav a:hover { color: var(--fg); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 20px; }
 .filters button { font: 500 14px var(--font); color: var(--fg); background: var(--chip); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.grid { columns: 2 340px; column-gap: 28px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
 .piece { display: block; break-inside: avoid; margin: 0 0 34px; text-decoration: none; }
 .piece[hidden] { display: none; }
 .piece .frame { display: block; overflow: hidden; }
@@ -106,3 +107,14 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 /* Short intro lines under section headings, and the credit line in the project head */
 .project-body > p { margin: -10px 0 0; font-size: 17px; line-height: 1.55; max-width: 60ch; color: var(--muted); }
 .project-head p.credit { font-size: 14px; color: var(--muted); }
+
+/* "mat": a white border around a drawing that runs to its edges, so it sits evenly next to drawings on white.
+   The box keeps the ratio in --r, so it still lines up with the other images in its row. */
+.shot.mat img { aspect-ratio: var(--r); width: 100%; height: auto; object-fit: contain; background: #fff; padding: 5%; box-sizing: border-box; }
+/* A grid of small, equal tiles, such as the logo samples. */
+.project-body .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.tiles .shot img { width: 100%; max-height: none; }
+/* A responsive 16:9 video. */
+.embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+/* Pages where every image fills the column, so they all share one width (Heads Will Roll). */
+.project-body.even .shot img { width: 100%; max-height: none; }
