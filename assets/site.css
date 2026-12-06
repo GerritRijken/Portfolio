@@ -190,3 +190,30 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 @keyframes perch { from { opacity: 0; transform: translateY(24px) scale(.92) rotate(-4deg); } }
 @keyframes flap { 30% { transform: rotate(-3deg) scale(1.03); } 60% { transform: rotate(2deg); } }
 @media (max-width: 860px) { .intro .wrap { grid-template-columns: 1fr; } .intro .mark-wrap { max-width: 200px; justify-self: start; order: -1; } }
+
+/* Height cap: every image fits on a desktop screen, with room to spare. */
+:root { --cap: 75vh; }
+.shot img { max-height: var(--cap); }
+.shot.mat img { max-width: calc(var(--cap) * var(--r)); margin-inline: auto; }
+/* A row may be only as wide as keeps its images under the cap; the images keep sharing one height. */
+.project-body .row { width: 100%; max-width: calc(var(--cap) * var(--rs, 99) + (var(--n, 1) - 1) * 20px); margin-inline: auto; }
+/* Pages where every image shares one width: the narrowest image decides it. */
+.project-body.even .shot img { width: min(100%, calc(var(--cap) * var(--minr, 99))); max-height: none; }
+@media (max-width: 720px) { .project-body .row { max-width: none; } }
+
+/* Fact box under a project's intro */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 32px; margin: 10px 0 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 920px; }
+.facts dt { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.facts dd { margin: 0; font-size: 15px; line-height: 1.45; }
+
+.project-head { grid-template-columns: minmax(0, 1fr); }
+
+/* Narrow single image: its text sits in the empty space right beside it */
+@media (min-width: 721px) {
+  .shot.side { display: grid; grid-template-columns: auto minmax(220px, 340px); align-items: end; justify-content: center; column-gap: 28px; }
+  .shot.side img { max-width: none; width: auto; }
+  .shot.side figcaption { text-align: left; margin: 0; }
+}
+.project-body .facts.cast { margin: 8px 0 4px; max-width: none; }
+.facts.cast dd i { display: block; margin-top: 4px; color: var(--muted); }
+@media (min-width: 900px) { .project-body .facts.cast { grid-template-columns: repeat(4, 1fr); } }
