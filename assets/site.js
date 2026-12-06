@@ -41,3 +41,11 @@ if (lb) {
     if (e.key === "ArrowRight") show(current + 1);
   });
 }
+
+// Fade tiles and project images in as they scroll into view (the CSS skips this for visitors who prefer less motion).
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".piece, .project-body .shot").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+}
