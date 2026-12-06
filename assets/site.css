@@ -37,7 +37,7 @@ header nav a:hover { color: var(--fg); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
 .piece { display: block; break-inside: avoid; margin: 0 0 34px; text-decoration: none; }
-.piece[hidden] { display: none; }
+.piece[hidden] { display: none !important; }
 .piece .frame { display: block; overflow: hidden; }
 .piece img { width: 100%; transition: transform .35s ease; }
 .piece:hover img { transform: scale(1.015); }
@@ -138,16 +138,20 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 .filters button:hover { background: var(--line); }
 .filters button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
-/* 1. Feature tile: the first project spans the full width, with a short pitch beside it */
-.piece.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1fr; background: var(--card); color: var(--card-fg); margin-bottom: 40px; }
-.piece.feature .frame { aspect-ratio: 808 / 632; }
-.piece.feature .cap { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(24px, 4vw, 56px); font-size: 16px; }
-.piece.feature .cap b { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
-.piece.feature .cap .kind { order: -1; color: var(--accent); }
-.piece.feature .cap .pitch { margin: 0; line-height: 1.5; opacity: .8; max-width: 38ch; white-space: normal; }
-.piece.feature .cap .go { color: var(--accent); font-weight: 600; white-space: nowrap; }
-.piece.feature:hover .cap b { color: var(--card-fg); }
-@media (max-width: 760px) { .piece.feature { grid-template-columns: 1fr; } }
+/* 1. Feature tile: when "All" is selected, the first project is a slim full-width strip with a short pitch beside it.
+   With any other filter it turns back into an ordinary tile. */
+.grid:not(.filtered) .piece.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; background: var(--card); color: var(--card-fg); margin-bottom: 40px; max-height: 380px; }
+.grid:not(.filtered) .piece.feature .frame { aspect-ratio: auto; height: 100%; max-height: 380px; }
+.grid:not(.filtered) .piece.feature img { height: 100%; object-fit: cover; object-position: 50% 25%; }
+.grid:not(.filtered) .piece.feature .cap { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: clamp(20px, 3vw, 40px); font-size: 15px; }
+.grid:not(.filtered) .piece.feature .cap b { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
+.grid:not(.filtered) .piece.feature .cap .kind { order: -1; color: var(--accent); }
+.grid:not(.filtered) .piece.feature .cap .pitch { margin: 0; line-height: 1.5; opacity: .8; max-width: 38ch; white-space: normal; }
+.grid:not(.filtered) .piece.feature .cap .go { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.grid:not(.filtered) .piece.feature:hover .cap b { color: var(--card-fg); }
+.piece.feature .cap .kind { order: 1; }
+.grid.filtered .piece.feature .pitch, .grid.filtered .piece.feature .go { display: none; }
+@media (max-width: 760px) { .grid:not(.filtered) .piece.feature { grid-template-columns: 1fr; max-height: none; } .grid:not(.filtered) .piece.feature .frame { aspect-ratio: 16 / 10; } }
 
 /* 4. Captions: bigger titles, category as a small orange label */
 .piece .cap { padding-top: 12px; align-items: baseline; }
@@ -156,7 +160,7 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 
 /* 5. Hover: the image lifts a little */
 .piece .frame { border-radius: 4px; transition: transform .3s ease, box-shadow .3s ease; }
-.piece:not(.feature):hover .frame { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgb(0 0 0 / .35); }
+.piece:not(.feature):hover .frame, .grid.filtered .piece:hover .frame { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgb(0 0 0 / .35); }
 .piece:hover img { transform: none; }
 
 /* 5. Fade-in as tiles and images scroll into view (skipped for visitors who prefer less motion) */

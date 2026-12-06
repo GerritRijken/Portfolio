@@ -2,6 +2,7 @@
 const filterButtons = document.querySelectorAll(".filters button");
 filterButtons.forEach(b => b.addEventListener("click", () => {
   filterButtons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelector(".grid").classList.toggle("filtered", b.dataset.f !== "all");
   document.querySelectorAll(".piece").forEach(p => p.hidden = !(b.dataset.f === "all" || p.dataset.cat === b.dataset.f));
 }));
 
