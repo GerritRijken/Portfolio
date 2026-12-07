@@ -217,3 +217,15 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 .project-body .facts.cast { margin: 8px 0 4px; max-width: none; }
 .facts.cast dd i { display: block; margin-top: 4px; color: var(--muted); }
 @media (min-width: 900px) { .project-body .facts.cast { grid-template-columns: repeat(4, 1fr); } }
+/* One grid per project page. The column is as wide as a landscape spread (ratio √2) at the height cap,
+   so most spreads fill it exactly. Every image and row spans the full column, so all edges line up.
+   Rows may grow a little past the cap to fill it; a single image that is too narrow gets bars in its
+   own background color (.fill), or its text beside it (.side). */
+/* The header, call to action and page links follow the same column, so every left edge lines up. */
+body:has(main.project) .wrap { max-width: min(1180px, calc(var(--cap) * 1.4142)); }
+.project .project-body .row { max-width: none; }
+.shot.fill img { width: 100%; max-width: none; aspect-ratio: var(--r); max-height: var(--cap); object-fit: contain; background: var(--bar, #fff); }
+@media (min-width: 721px) {
+  .shot.side { grid-template-columns: minmax(0, max-content) minmax(220px, 340px); justify-content: space-between; }
+  .shot.side img { max-width: 100%; height: auto; }
+}
