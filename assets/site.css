@@ -250,3 +250,9 @@ body:has(main.project) .wrap { max-width: min(1180px, calc(var(--cap) * 1.4142))
    instead of pushing everything sideways. */
 .project-body { grid-template-columns: minmax(0, 1fr); }
 .facts { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+/* An image with its text beside it sits in the left half of the column, and the text starts in the right half,
+   on the same line as the second image of a two-image row. A tall image keeps to the height cap. */
+@media (min-width: 721px) {
+  .shot.side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; justify-content: stretch; }
+  .shot.side img { width: auto; height: auto; max-width: 100%; max-height: var(--cap); }
+}
