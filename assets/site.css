@@ -230,3 +230,5 @@ body:has(main.project) .wrap { max-width: min(1180px, calc(var(--cap) * 1.4142))
   .shot.side figcaption { max-width: 42ch; }
   .shot.side img { max-width: 100%; height: auto; }
 }
+/* Captions start at the left edge of their image, like all other text, so they follow the grid. */
+.shot figcaption { text-align: left; }
