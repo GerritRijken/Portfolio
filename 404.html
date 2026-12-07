@@ -9,14 +9,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/Portfolio/images/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="/Portfolio/images/brand/apple-touch-icon.png">
 <link rel="preload" href="/Portfolio/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/Portfolio/assets/site.css?v=9">
+<link rel="stylesheet" href="/Portfolio/assets/site.css?v=10">
 <style>
+  /* Footer sits at the bottom of the screen, the message fills the space above it */
+  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main.lost { flex: 1; display: flex; align-items: center; }
+  main.lost > .wrap { width: 100%; }
   .lost .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 48px 72px; }
   .lost img { mix-blend-mode: multiply; width: 100%; max-height: 70vh; height: auto; object-fit: contain; }
   .lost h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 16px; }
   .lost p { font-size: 18px; line-height: 1.55; max-width: 38ch; margin: 0 0 24px; }
   .lost a.home { font-weight: 600; color: var(--accent); }
-  @media (max-width: 720px) { .lost .wrap { grid-template-columns: 1fr; gap: 24px; } .lost img { max-height: 50vh; } }
+  @media (max-width: 720px) { .lost .wrap { grid-template-columns: 1fr; gap: 16px; padding-block: 24px 32px; } .lost img { max-height: 42vh; max-height: 42svh; } }
 </style>
 </head>
 <body>

@@ -246,3 +246,7 @@ body:has(main.project) .wrap { max-width: min(1180px, calc(var(--cap) * 1.4142))
 .pager .next img { margin-left: auto; }
 /* Facts sit below the opening image, inside the project body. */
 .project-body > .facts { margin: 4px 0 8px; }
+/* The image column never grows wider than the screen, and the facts box drops to fewer columns on a phone
+   instead of pushing everything sideways. */
+.project-body { grid-template-columns: minmax(0, 1fr); }
+.facts { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
