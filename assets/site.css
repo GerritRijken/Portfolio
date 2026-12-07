@@ -232,3 +232,9 @@ body:has(main.project) .wrap { max-width: min(1180px, calc(var(--cap) * 1.4142))
 }
 /* Captions start at the left edge of their image, like all other text, so they follow the grid. */
 .shot figcaption { text-align: left; }
+/* Previous/Next show the project's cover, so the way on is a picture, not just a word. */
+.pager a img { display: block; width: min(200px, 100%); height: auto; aspect-ratio: 808 / 632; object-fit: cover; border-radius: 4px; margin-bottom: 12px; transition: opacity .2s; }
+.pager a:hover img { opacity: .85; }
+.pager .next img { margin-left: auto; }
+/* Facts sit below the opening image, inside the project body. */
+.project-body > .facts { margin: 4px 0 8px; }
