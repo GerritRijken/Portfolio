@@ -226,6 +226,7 @@ body:has(main.project) .wrap { max-width: min(1180px, calc(var(--cap) * 1.4142))
 .project .project-body .row { max-width: none; }
 .shot.fill img { width: 100%; max-width: none; aspect-ratio: var(--r); max-height: var(--cap); object-fit: contain; background: var(--bar, #fff); }
 @media (min-width: 721px) {
-  .shot.side { grid-template-columns: minmax(0, max-content) minmax(220px, 340px); justify-content: space-between; }
+  .shot.side { grid-template-columns: minmax(0, max-content) minmax(220px, 1fr); justify-content: start; }
+  .shot.side figcaption { max-width: 42ch; }
   .shot.side img { max-width: 100%; height: auto; }
 }
