@@ -179,6 +179,8 @@ footer .wrap { padding-block: 0 32px; color: var(--muted); font-size: 14px; }
 /* 4. Project pages: real section headings instead of tiny gray caps */
 .project-body h2 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.015em; text-transform: none; color: var(--fg); font-weight: 700; margin: 36px 0 -8px; display: flex; align-items: center; gap: 14px; }
 .project-body h2::before { content: ""; width: 28px; height: 4px; border-radius: 2px; background: var(--accent); flex: none; }
+/* Smaller label inside a section, e.g. one character or one sketch sheet */
+.project-body h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 12px 0 -12px; }
 .project-head h1 { font-weight: 700; }
 .project-head h1 small { color: var(--accent); }
 .project-body > p { color: var(--fg); opacity: .8; }
