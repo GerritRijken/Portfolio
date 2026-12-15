@@ -258,3 +258,50 @@ body:has(main.project) .wrap { max-width: min(1180px, calc(var(--cap) * 1.4142))
   .shot.side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; justify-content: stretch; }
   .shot.side img { width: auto; height: auto; max-width: 100%; max-height: var(--cap); }
 }
+
+/* 2026-12 gallery-first layout: almost-white background, compact header, image first on project pages */
+:root { --bg: #ffffff; --line: #e6e6e6; --chip: #f3f3f3; }
+@media (prefers-color-scheme: dark) { :root { --bg: #17150f; --line: #2f2a22; --chip: #2a261e; } }
+header .wrap { align-items: center; padding-block: 14px; }
+.name { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.name img { width: 38px; height: 38px; border-radius: 50%; }
+header nav { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+body:has(main.project) .wrap { max-width: 1320px; }
+body:has(main.project) .back { font-size: 13px; margin: 4px 0 14px; }
+body:has(main.project) .hero { margin: 0 0 22px; }
+body:has(main.project) .hero.row { display: flex; gap: 12px; }
+body:has(main.project) .project-head { gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+body:has(main.project) .project-head h1 { font-size: 22px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; max-width: none; }
+body:has(main.project) .project-head h1 small { display: inline; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 500; margin: 0 0 0 6px; }
+body:has(main.project) .project-head h1 small::before { content: "| "; }
+body:has(main.project) .project-head .kind { order: 2; font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--accent); }
+body:has(main.project) .project-head .kind::before { content: "Theme: "; color: var(--muted); }
+body:has(main.project) .project-head p:not(.kind) { order: 3; font-size: 16px; margin-top: 10px; }
+body:has(main.project) .project-body { gap: 12px; }
+body:has(main.project) .project-body .row { gap: 12px; max-width: none; }
+body:has(main.project) .shot img { border-radius: 0; max-height: none; width: 100%; }
+body:has(main.project) .shot.fill img { max-height: none; }
+body:has(main.project) .project-body > p { font-size: 15px; margin: 6px 0 10px; max-width: 64ch; }
+body:has(main.project) .project-body h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 34px 0 0; }
+body:has(main.project) .project-body h2::before { display: none; }
+body:has(main.project) .project-body h3 { margin: 10px 0 0; }
+body:has(main.project) .facts { font-size: 14px; border-top: 0; padding-top: 0; margin: 4px 0 6px; }
+body:has(main.project) .shot figcaption { font-size: 14px; }
+@media (max-width: 720px) { body:has(main.project) .hero.row { flex-direction: column; } }
+body:has(main.project) .project-body > .shot:not(.fill) img, body:has(main.project) .hero:not(.row) img { width: auto; max-width: 100%; max-height: 92vh; }
+.name span { margin-left: -10px; }
+body:has(.intro .mark) .name img { display: none; }
+body:has(main.project) .project-body h2 .yr { color: var(--muted); font-weight: 500; letter-spacing: 0; opacity: .8; }
+body:has(main.project) .project-body h2 .yr::before { content: "| "; }
+.shot.pad img { padding: 5%; background: #fff; box-sizing: border-box; }
+body:has(main.project) .project-body h2 { display: block; }
+/* Faint outline so images on white keep their edges (light mode only) */
+@media (prefers-color-scheme: light) { .shot img, .piece .frame { box-shadow: 0 0 0 1px #e4e4e4; } }
+/* Featured project: light, in line with the project pages */
+.grid:not(.filtered) .piece.feature { background: transparent; color: var(--fg); gap: clamp(20px, 3vw, 40px); align-items: center; }
+.grid:not(.filtered) .piece.feature .cap { padding: 0; gap: 10px; }
+.grid:not(.filtered) .piece.feature .cap b { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: .06em; text-transform: uppercase; }
+.grid:not(.filtered) .piece.feature .cap .kind { font-size: 13px; }
+.grid:not(.filtered) .piece.feature .cap .pitch { opacity: 1; color: var(--muted); font-size: 16px; }
+.grid:not(.filtered) .piece.feature:hover .cap b { color: var(--accent); }
+.grid:not(.filtered) .piece.feature:hover .frame { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgb(0 0 0 / .35); }
