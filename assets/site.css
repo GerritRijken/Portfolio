@@ -305,3 +305,19 @@ body:has(main.project) .project-body h2 { display: block; }
 .grid:not(.filtered) .piece.feature .cap .pitch { opacity: 1; color: var(--muted); font-size: 16px; }
 .grid:not(.filtered) .piece.feature:hover .cap b { color: var(--accent); }
 .grid:not(.filtered) .piece.feature:hover .frame { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgb(0 0 0 / .35); }
+/* Project pages: side menu with all projects on wide screens, previous/next bar under the intro elsewhere */
+.side { display: none; }
+@media (min-width: 1200px) {
+  .side { display: block; position: fixed; top: 92px; left: 28px; width: 200px; max-height: calc(100vh - 110px); overflow-y: auto; font-size: 14px; }
+  body:has(.side) :is(main, .cta, .pager, footer) { padding-left: 260px; }
+  .quicknav { display: none !important; }
+}
+.side-label { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); }
+.side-group { margin: 16px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.side a { color: var(--fg); text-decoration: none; line-height: 1.3; display: block; padding-left: 12px; border-left: 2px solid transparent; }
+.side a:hover { color: var(--accent); }
+.side a[aria-current="page"] { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.quicknav { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin: -6px 0 18px; }
+.quicknav a { color: var(--muted); text-decoration: none; }
+.quicknav a:hover { color: var(--accent); }
