@@ -321,3 +321,23 @@ body:has(main.project) .project-body h2 { display: block; }
 .quicknav { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin: -6px 0 18px; }
 .quicknav a { color: var(--muted); text-decoration: none; }
 .quicknav a:hover { color: var(--accent); }
+/* Navigation: header that tucks away on scroll down and returns on scroll up */
+header.gutter { position: sticky; top: 0; z-index: 40; background: var(--bg); transition: transform .3s ease, box-shadow .3s ease; }
+header.gutter.scrolled { box-shadow: 0 1px 0 var(--line); }
+header.gutter.tucked { transform: translateY(-100%); }
+section[id] { scroll-margin-top: 80px; }
+@media (prefers-reduced-motion: reduce) { header.gutter { transition: none; } }
+/* You are here: Work in the header on project pages */
+body:has(main.project) header nav a[href$="#work"] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* The project you came back from gets a brief highlight in the grid */
+.piece.came-from .frame { outline: 3px solid var(--accent); outline-offset: 4px; transition: outline-color .6s; }
+/* Side menu categories link to the filtered homepage */
+.side .side-group a { display: inline; padding: 0; border: 0; color: inherit; font-weight: inherit; }
+.side .side-group a:hover { color: var(--accent); }
+/* Bigger tap targets on touch screens */
+@media (pointer: coarse) {
+  .quicknav a, header nav a { padding-block: 12px; }
+  .quicknav { margin-block: -12px 6px; }
+  .filters button { padding: 11px 16px; }
+}
+.quicknav a:last-child { text-align: right; }
