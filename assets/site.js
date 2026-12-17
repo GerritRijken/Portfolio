@@ -60,35 +60,46 @@ if (copyBtn) copyBtn.addEventListener("click", () => {
     .catch(() => {});
 });
 
-// Lightbox on project pages: click an image to see it large, arrow keys or swipe to step through
+// Lightbox: click an image to see it large, arrow keys or swipe to step through.
+// Works for project page images (.shot) and for galleries kept in a <template id="gallery-NAME">.
 const lb = document.getElementById("lightbox");
 if (lb) {
-  const shots = [...document.querySelectorAll(".shot button")];
   const lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
-  let current = 0, opener = null;
-  if (shots.length < 2) lb.classList.add("single");
+  let items = [], current = 0, opener = null;
   const show = i => {
-    current = (i + shots.length) % shots.length;
-    const img = shots[current].querySelector("img"), cap = shots[current].closest(".shot").querySelector("figcaption");
-    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
-    lbCap.textContent = cap ? cap.textContent : "";
+    current = (i + items.length) % items.length;
+    const it = items[current];
+    lbImg.src = it.src; lbImg.alt = it.alt; lbCap.textContent = it.cap;
   };
+  const open = (list, i, btn) => {
+    items = list; opener = btn; lb.classList.toggle("single", list.length < 2);
+    show(i); lb.hidden = false; document.getElementById("lb-close").focus();
+  };
+  const shots = [...document.querySelectorAll(".shot button")];
   shots.forEach((btn, i) => btn.addEventListener("click", () => {
-    opener = btn; show(i); lb.hidden = false; document.getElementById("lb-close").focus();
+    open(shots.map(b => {
+      const img = b.querySelector("img"), cap = b.closest(".shot").querySelector("figcaption");
+      return { src: img.currentSrc || img.src, alt: img.alt, cap: cap ? cap.textContent : "" };
+    }), i, btn);
+  }));
+  document.querySelectorAll("[data-gallery]").forEach(btn => btn.addEventListener("click", () => {
+    const t = document.getElementById("gallery-" + btn.dataset.gallery);
+    if (!t) return;
+    open([...t.content.querySelectorAll("img")].map(im => ({ src: im.getAttribute("src"), alt: im.alt, cap: im.dataset.cap || "" })), 0, btn);
   }));
   const close = () => { lb.hidden = true; if (opener) opener.focus(); };
   document.getElementById("lb-close").addEventListener("click", close);
   document.getElementById("lb-prev").addEventListener("click", () => show(current - 1));
   document.getElementById("lb-next").addEventListener("click", () => show(current + 1));
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
-// Touch: swipe left or right to step, swipe down to close
-let tx = 0, ty = 0;
-lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-lb.addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
-  else if (dy > 80 && dy > Math.abs(dx)) close();
-});
+  // Touch: swipe left or right to step, swipe down to close
+  let tx = 0, ty = 0;
+  lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    else if (dy > 80 && dy > Math.abs(dx)) close();
+  });
   document.addEventListener("keydown", e => {
     if (lb.hidden) return;
     if (e.key === "Escape") close();

@@ -341,3 +341,18 @@ body:has(main.project) header nav a[href$="#work"] { color: var(--fg); text-deco
   .filters button { padding: 11px 16px; }
 }
 .quicknav a:last-child { text-align: right; }
+/* In the works: one dummy in progress on the homepage */
+.wip-intro { margin: 0 0 22px; font-size: 18px; line-height: 1.55; max-width: 60ch; }
+.wip-card { margin: 0; }
+.wip-card.solo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.wip-card .frame { display: block; aspect-ratio: 1; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.wip-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.wip-card figcaption { font-size: 17px; line-height: 1.55; color: var(--muted); }
+.wip-card figcaption b { display: block; color: var(--fg); font-size: 22px; letter-spacing: .06em; text-transform: uppercase; }
+.wip-card .status { display: block; color: var(--accent); font-size: 13px; font-weight: 600; margin: 2px 0 8px; }
+@media (max-width: 720px) { .wip-card.solo { grid-template-columns: 1fr; gap: 12px; } }
+button.frame { overflow: hidden; padding: 0; border: 0; width: 100%; cursor: zoom-in; font: inherit; }
+button.frame img { transition: transform .35s ease; }
+button.frame:hover img { transform: scale(1.015); }
+.wip-card figcaption .go { display: block; margin-top: 10px; padding: 0; border: 0; background: none; font: 600 15px var(--font); color: var(--accent); cursor: pointer; }
+.wip-card figcaption .go:hover { text-decoration: underline; }
